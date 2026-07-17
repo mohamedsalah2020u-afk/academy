@@ -1,14 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Header() {
   return (
-    <header 
+    <header
       dir="rtl"
       className="sticky top-0 z-50 bg-blue-950/90 backdrop-blur-md border-b border-white/10 shadow-xl"
     >
 
       <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-4">
-
 
         {/* الشعار */}
         <div className="flex items-center gap-4">
@@ -25,7 +25,6 @@ export default function Header() {
 
           </div>
 
-
           <div>
 
             <h1 className="text-2xl font-extrabold text-white">
@@ -41,82 +40,53 @@ export default function Header() {
         </div>
 
 
-
         {/* القائمة */}
         <nav className="flex gap-7 font-semibold text-white">
 
-
-          <a 
-            href="/"
-            className="hover:text-yellow-400 transition duration-300"
-          >
+          <a href="/" className="hover:text-yellow-400 transition duration-300">
             الرئيسية
           </a>
 
-
-          <a 
-            href="/curriculum"
-            className="hover:text-yellow-400 transition duration-300"
-          >
+          <a href="/curriculum" className="hover:text-yellow-400 transition duration-300">
             المناهج
           </a>
 
-
-          <a 
-            href="#"
-            className="hover:text-yellow-400 transition duration-300"
-          >
+          <a href="#" className="hover:text-yellow-400 transition duration-300">
             الامتحانات
           </a>
 
-
-          <a 
-            href="#"
-            className="hover:text-yellow-400 transition duration-300"
-          >
+          <a href="#" className="hover:text-yellow-400 transition duration-300">
             عن الأستاذ
           </a>
 
-
-          <a 
-            href="#"
-            className="hover:text-yellow-400 transition duration-300"
-          >
+          <a href="#" className="hover:text-yellow-400 transition duration-300">
             تواصل معنا
           </a>
-
 
         </nav>
 
 
-
         {/* البحث والدخول */}
-
         <div className="flex items-center gap-3">
 
-
-          <div className="relative">
-
-            <input
-              type="text"
-              placeholder="ابحث عن درس..."
-              className="
-              bg-white/95
-              text-black
-              rounded-full
-              px-5
-              py-2
-              w-56
-              outline-none
-              shadow-md
-              "
-            />
-
-          </div>
+          <input
+            type="text"
+            placeholder="ابحث عن درس..."
+            className="
+            bg-white/95
+            text-black
+            rounded-full
+            px-5
+            py-2
+            w-56
+            outline-none
+            shadow-md
+            "
+          />
 
 
-
-          <button
+          <Link
+            href="/login"
             className="
             bg-yellow-400
             text-blue-950
@@ -130,8 +100,7 @@ export default function Header() {
             "
           >
             دخول
-          </button>
-
+          </Link>
 
         </div>
 
