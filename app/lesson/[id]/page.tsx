@@ -11,28 +11,39 @@ type Lesson = {
   title: string;
   description: string;
   grade: string;
-  unit: string;
   video_url: string | null;
   file_url: string | null;
+  unit_id: number;
+};
+
+
+
+type Unit = {
+  id: number;
+  title: string;
 };
 
 
 
 export default function LessonPage() {
 
+
   const params = useParams();
   const router = useRouter();
-
-
-  const [lesson, setLesson] = useState<Lesson | null>(null);
-  const [loading, setLoading] = useState(true);
-
 
   const id = params.id;
 
 
 
+  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [unit, setUnit] = useState<Unit | null>(null);
+  const [loading, setLoading] = useState(true);
+
+
+
+
   useEffect(() => {
+
 
     async function getLesson() {
 
@@ -45,12 +56,10 @@ export default function LessonPage() {
 
 
 
-      if (error) {
+      if(error){
 
         console.log(error);
-
         setLoading(false);
-
         return;
 
       }
@@ -59,6 +68,26 @@ export default function LessonPage() {
 
       setLesson(data);
 
+
+
+      if(data.unit_id){
+
+
+        const { data: unitData } = await supabase
+          .from("units")
+          .select("*")
+          .eq("id", data.unit_id)
+          .single();
+
+
+
+        setUnit(unitData);
+
+
+      }
+
+
+
       setLoading(false);
 
 
@@ -66,37 +95,38 @@ export default function LessonPage() {
 
 
 
-    if (id) {
+
+    if(id){
 
       getLesson();
 
     }
 
 
-  }, [id]);
+
+  },[id]);
 
 
 
 
 
 
-  if (loading) {
+
+  if(loading){
+
 
     return (
 
-      <main
-        dir="rtl"
-        className="min-h-screen flex items-center justify-center bg-gray-100"
-      >
+      <main className="min-h-screen flex items-center justify-center">
 
         <h1 className="text-2xl font-bold text-blue-700">
           جاري تحميل الدرس...
         </h1>
 
-
       </main>
 
     );
+
 
   }
 
@@ -104,36 +134,31 @@ export default function LessonPage() {
 
 
 
-  if (!lesson) {
+
+  if(!lesson){
+
 
     return (
 
-      <main
-        dir="rtl"
-        className="min-h-screen flex items-center justify-center bg-gray-100"
-      >
+      <main className="min-h-screen flex items-center justify-center">
 
         <div className="text-center">
 
 
-          <h1 className="text-3xl font-bold text-red-600">
+          <h1 className="text-3xl text-red-600 font-bold">
             الدرس غير موجود
           </h1>
 
 
 
           <button
-
-            onClick={() => router.back()}
-
+            onClick={()=>router.back()}
             className="mt-5 bg-blue-700 text-white px-6 py-3 rounded-xl"
-
           >
 
             رجوع
 
           </button>
-
 
 
         </div>
@@ -143,7 +168,10 @@ export default function LessonPage() {
 
     );
 
+
   }
+
+
 
 
 
@@ -153,40 +181,68 @@ export default function LessonPage() {
 
     <main
       dir="rtl"
-      className="min-h-screen bg-gray-100 py-10 px-5"
+      className="min-h-screen bg-gray-100 py-12 px-5"
     >
 
 
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
+
+
 
 
 
         {/* معلومات الدرس */}
 
-        <div className="bg-white rounded-3xl shadow-xl p-8 mb-8 text-center">
-
-
-          <p className="text-blue-600 font-bold mb-3">
-
-            {lesson.grade} - {lesson.unit}
-
-          </p>
+        <div className="bg-white rounded-3xl shadow-xl p-8 mb-10 text-center">
 
 
 
-          <h1 className="text-3xl md:text-4xl font-black text-gray-800">
+          <div className="flex justify-center gap-3 flex-wrap mb-6">
 
-            {lesson.title}
+
+            <span className="bg-blue-100 text-blue-700 px-5 py-2 rounded-full font-bold">
+
+              {lesson.grade}
+
+            </span>
+
+
+
+            {
+
+              unit &&
+
+              <span className="bg-purple-100 text-purple-700 px-5 py-2 rounded-full font-bold">
+
+                📖 {unit.title}
+
+              </span>
+
+            }
+
+
+          </div>
+
+
+
+
+
+          <h1 className="text-3xl md:text-5xl font-black text-gray-800">
+
+            📘 {lesson.title}
 
           </h1>
 
 
 
-          <p className="mt-5 text-gray-600 text-lg leading-relaxed">
+
+
+          <p className="mt-6 text-gray-600 text-lg leading-relaxed">
 
             {lesson.description}
 
           </p>
+
 
 
         </div>
@@ -197,75 +253,71 @@ export default function LessonPage() {
 
 
 
-        <div className="grid md:grid-cols-3 gap-6">
+
+        {/* الفيديو */}
+
+
+        <div className="bg-white rounded-3xl shadow-xl p-6 mb-10">
+
+
+          <h2 className="text-2xl font-bold text-blue-900 text-center mb-6">
+
+            🎥 فيديو شرح الدرس
+
+          </h2>
+
+
+
+
+          {
+
+          lesson.video_url ?
+
+
+          <video
+            controls
+            className="w-full rounded-2xl max-h-[600px]"
+          >
+
+
+            <source
+              src={lesson.video_url}
+              type="video/mp4"
+            />
+
+
+          </video>
+
+
+
+          :
+
+
+          <p className="text-center text-gray-500">
+
+            لا يوجد فيديو حاليا
+
+          </p>
+
+
+          }
+
+
+
+        </div>
 
 
 
 
 
 
-          {/* الفيديو */}
-
-          <div className="bg-white rounded-3xl shadow-lg p-6 text-center">
-
-
-            <div className="text-5xl mb-4">
-              🎥
-            </div>
-
-
-            <h2 className="text-xl font-bold mb-4">
-              فيديو الدرس
-            </h2>
 
 
 
-            {lesson.video_url ? (
+        {/* الأدوات */}
 
 
-              <video
-
-                controls
-
-                className="w-full rounded-xl"
-
-              >
-
-
-                <source
-
-                  src={lesson.video_url}
-
-                  type="video/mp4"
-
-                />
-
-
-                المتصفح لا يدعم تشغيل الفيديو
-
-
-              </video>
-
-
-            ) : (
-
-
-              <p className="text-gray-500">
-
-                لا يوجد فيديو حاليا
-
-              </p>
-
-
-            )}
-
-
-
-          </div>
-
-
-
-
+        <div className="grid md:grid-cols-2 gap-8">
 
 
 
@@ -273,16 +325,17 @@ export default function LessonPage() {
 
           {/* PDF */}
 
-          <div className="bg-white rounded-3xl shadow-lg p-6 text-center">
+
+          <div className="bg-white rounded-3xl shadow-lg p-8 text-center">
 
 
-            <div className="text-5xl mb-4">
+            <div className="text-6xl mb-5">
               📄
             </div>
 
 
 
-            <h2 className="text-xl font-bold mb-4">
+            <h2 className="text-2xl font-bold mb-5">
 
               مذكرة الدرس
 
@@ -291,35 +344,43 @@ export default function LessonPage() {
 
 
 
-            {lesson.file_url ? (
+            {
+
+            lesson.file_url ?
 
 
-              <a
+            <a
+              href={lesson.file_url}
+              target="_blank"
+              className="
+              block
+              bg-green-600
+              hover:bg-green-700
+              text-white
+              py-4
+              rounded-2xl
+              font-bold
+              text-lg
+              "
+            >
 
-                href={lesson.file_url}
+              فتح ملف PDF
 
-                target="_blank"
-
-                className="block bg-green-600 text-white py-3 rounded-xl font-bold"
-
-              >
-
-                تحميل PDF
-
-              </a>
-
-
-            ) : (
-
-
-              <p className="text-gray-500">
-
-                لا يوجد ملف حاليا
-
-              </p>
+            </a>
 
 
-            )}
+
+            :
+
+
+            <p className="text-gray-500">
+
+              لا يوجد ملف حاليا
+
+            </p>
+
+
+            }
 
 
 
@@ -334,10 +395,12 @@ export default function LessonPage() {
 
           {/* الاختبار */}
 
-          <div className="bg-white rounded-3xl shadow-lg p-6 text-center">
 
 
-            <div className="text-5xl mb-4">
+          <div className="bg-white rounded-3xl shadow-lg p-8 text-center">
+
+
+            <div className="text-6xl mb-5">
 
               📝
 
@@ -345,7 +408,8 @@ export default function LessonPage() {
 
 
 
-            <h2 className="text-xl font-bold mb-4">
+
+            <h2 className="text-2xl font-bold mb-5">
 
               اختبار الدرس
 
@@ -354,12 +418,19 @@ export default function LessonPage() {
 
 
 
+
             <Link
-
               href={`/quiz/${lesson.id}`}
-
-              className="block bg-red-600 text-white py-3 rounded-xl font-bold"
-
+              className="
+              block
+              bg-red-600
+              hover:bg-red-700
+              text-white
+              py-4
+              rounded-2xl
+              font-bold
+              text-lg
+              "
             >
 
               ابدأ الاختبار
@@ -372,8 +443,6 @@ export default function LessonPage() {
 
 
 
-
-
         </div>
 
 
@@ -382,18 +451,28 @@ export default function LessonPage() {
 
 
 
+        {/* رجوع */}
+
+
+
         <div className="text-center mt-10">
 
 
           <Link
-
-            href="/lessons"
-
-            className="inline-block bg-gray-800 text-white px-8 py-3 rounded-xl font-bold"
-
+            href={`/unit/${lesson.unit_id}`}
+            className="
+            inline-block
+            bg-gray-800
+            hover:bg-gray-900
+            text-white
+            px-10
+            py-4
+            rounded-2xl
+            font-bold
+            "
           >
 
-            ⬅ العودة للدروس
+            ⬅ العودة للوحدة
 
           </Link>
 
@@ -410,6 +489,7 @@ export default function LessonPage() {
 
 
     </main>
+
 
   );
 

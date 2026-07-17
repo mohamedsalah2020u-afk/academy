@@ -1,3 +1,6 @@
+import Link from "next/link";
+
+
 export default function CurriculumPage() {
   return (
     <main className="min-h-screen bg-gray-50 py-20">
@@ -49,7 +52,7 @@ export default function CurriculumPage() {
               شرح الدروس والمراجعات والاختبارات
             </p>
 
-            <button className="bg-blue-600 text-white px-8 py-3 rounded-full">
+            <button className="bg-blue-600 text-white px-8-3 py-3 rounded-full">
               دخول المنهج
             </button>
 
@@ -68,9 +71,15 @@ export default function CurriculumPage() {
               التاريخ والجغرافيا والمراجعات النهائية
             </p>
 
-            <button className="bg-blue-600 text-white px-8 py-3 rounded-full">
-              دخول المنهج
-            </button>
+
+            <Link href="/grade3-term1">
+
+              <button className="bg-blue-600 text-white px-8 py-3 rounded-full">
+                دخول المنهج
+              </button>
+
+            </Link>
+
 
           </div>
 

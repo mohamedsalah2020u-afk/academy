@@ -3,134 +3,482 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { supabase } from "@/app/lib/supabase";
+
 
 export default function StudentDashboard() {
+
+
   const router = useRouter();
+
 
   const [student, setStudent] = useState<any>(null);
 
-  useEffect(() => {
+
+  const [stats,setStats] = useState({
+
+    lessons:0,
+
+    quizzes:0,
+
+    average:0
+
+  });
+
+
+
+
+
+  useEffect(()=>{
+
+
     const savedStudent = localStorage.getItem("student");
 
-    if (savedStudent) {
-      setStudent(JSON.parse(savedStudent));
-    }
-  }, []);
 
-  function logout() {
-    localStorage.removeItem("student");
-    router.push("/login");
+    if(savedStudent){
+
+      const data = JSON.parse(savedStudent);
+
+      setStudent(data);
+
+      getStats(data);
+
+    }
+
+
+  },[]);
+
+
+
+
+
+
+
+
+  async function getStats(studentData:any){
+
+
+
+    const {data: lessonsData} = await supabase
+    .from("lessons")
+    .select("id")
+    .eq("grade",studentData.grade);
+
+
+
+
+
+    const {data: quizzesData} = await supabase
+    .from("quizzes")
+    .select("id,lesson_id");
+
+
+
+
+
+    const {data: resultsData} = await supabase
+    .from("results")
+    .select("*")
+    .eq("student_id",studentData.id);
+
+
+
+
+
+
+
+    let average = 0;
+
+
+
+    if(resultsData && resultsData.length > 0){
+
+
+      let total = 0;
+
+
+      resultsData.forEach((item)=>{
+
+
+        total += 
+        (item.score / item.total_questions) * 100;
+
+
+      });
+
+
+
+      average = Math.round(total / resultsData.length);
+
+
+
+    }
+
+
+
+
+
+
+
+    setStats({
+
+      lessons: lessonsData?.length || 0,
+
+      quizzes: quizzesData?.length || 0,
+
+      average
+
+    });
+
+
+
   }
 
-  if (!student) {
+
+
+
+
+
+
+
+  function logout(){
+
+
+    localStorage.removeItem("student");
+
+    router.push("/login");
+
+
+  }
+
+
+
+
+
+
+
+
+
+  if(!student){
+
+
     return (
-      <div
-        dir="rtl"
-        className="min-h-screen flex items-center justify-center bg-gray-100"
+
+      <div 
+      dir="rtl"
+      className="min-h-screen flex items-center justify-center bg-gray-100"
       >
-        <div className="bg-white p-8 rounded-xl shadow text-center">
+
+        <div className="bg-white p-8 rounded-2xl shadow text-center">
+
+
           <h1 className="text-2xl font-bold mb-4">
-            لا يوجد تسجيل دخول
+
+          لا يوجد تسجيل دخول
+
           </h1>
 
-          <p className="mb-4">
-            من فضلك سجل دخولك كطالب أولاً
-          </p>
 
           <Link
-            href="/login"
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg"
+          href="/login"
+          className="bg-blue-600 text-white px-6 py-3 rounded-xl"
           >
-            تسجيل الدخول
+
+          تسجيل الدخول
+
           </Link>
+
+
         </div>
+
       </div>
+
     );
+
+
   }
 
-  return (
-    <main
-      dir="rtl"
-      className="min-h-screen bg-gray-100 p-6"
-    >
-      <div className="max-w-5xl mx-auto">
 
-        <div className="flex justify-between items-center mb-8">
 
-          <h1 className="text-3xl font-bold">
-            🎓 لوحة الطالب
-          </h1>
 
-          <button
-            onClick={logout}
-            className="bg-red-600 text-white px-5 py-2 rounded-lg hover:bg-red-700"
-          >
-            🚪 تسجيل الخروج
-          </button>
 
-        </div>
 
-        <div className="bg-white rounded-2xl shadow p-6 mb-6">
 
-          <h2 className="text-2xl font-bold mb-4">
-            بيانات الطالب
-          </h2>
 
-          <p className="text-lg mb-2">
-            👨‍🎓 الاسم: {student.name}
-          </p>
 
-          <p className="text-lg mb-2">
-            📱 الهاتف: {student.phone}
-          </p>
+return (
 
-          <p className="text-lg">
-            🎒 الصف: {student.grade}
-          </p>
 
-        </div>
+<main
+dir="rtl"
+className="min-h-screen bg-gray-100 p-6"
+>
 
-        <div className="grid md:grid-cols-3 gap-6">
 
-          <Link href="/lessons">
-            <div className="bg-white rounded-2xl shadow p-6 hover:scale-105 transition cursor-pointer">
-              <h3 className="text-xl font-bold mb-2">
-                📚 الدروس
-              </h3>
+<div className="max-w-6xl mx-auto">
 
-              <p>
-                مشاهدة جميع الدروس
-              </p>
-            </div>
-          </Link>
 
-          <Link href="/quizzes">
-            <div className="bg-white rounded-2xl shadow p-6 hover:scale-105 transition cursor-pointer">
-              <h3 className="text-xl font-bold mb-2">
-                📝 الاختبارات
-              </h3>
 
-              <p>
-                حل اختبارات الدروس
-              </p>
-            </div>
-          </Link>
 
-          <Link href="/student-results">
-            <div className="bg-white rounded-2xl shadow p-6 hover:scale-105 transition cursor-pointer">
-              <h3 className="text-xl font-bold mb-2">
-                📊 نتائجي
-              </h3>
 
-              <p>
-                متابعة درجاتي واختباراتي
-              </p>
-            </div>
-          </Link>
+<div className="flex justify-between items-center mb-8">
 
-        </div>
 
-      </div>
-    </main>
-  );
+<h1 className="text-4xl font-black text-blue-900">
+
+🎓 لوحة الطالب
+
+</h1>
+
+
+
+<button
+onClick={logout}
+className="bg-red-600 text-white px-6 py-3 rounded-xl"
+>
+
+🚪 خروج
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div className="bg-white rounded-3xl shadow-xl p-8 mb-8">
+
+
+<h2 className="text-3xl font-bold mb-5">
+
+👨‍🎓 أهلاً {student.name}
+
+</h2>
+
+
+<p className="text-lg">
+
+🎒 الصف : {student.grade}
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<div className="grid md:grid-cols-3 gap-6 mb-8">
+
+
+
+
+
+<div className="bg-blue-600 text-white rounded-3xl p-6 shadow-xl">
+
+<h3 className="text-xl font-bold">
+
+📚 الدروس
+
+</h3>
+
+<p className="text-5xl font-black mt-4">
+
+{stats.lessons}
+
+</p>
+
+</div>
+
+
+
+
+
+
+
+<div className="bg-green-600 text-white rounded-3xl p-6 shadow-xl">
+
+
+<h3 className="text-xl font-bold">
+
+📝 الاختبارات
+
+</h3>
+
+
+<p className="text-5xl font-black mt-4">
+
+{stats.quizzes}
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div className="bg-purple-600 text-white rounded-3xl p-6 shadow-xl">
+
+
+<h3 className="text-xl font-bold">
+
+⭐ متوسط الدرجات
+
+</h3>
+
+
+<p className="text-5xl font-black mt-4">
+
+{stats.average}%
+
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div className="grid md:grid-cols-3 gap-8">
+
+
+
+
+
+<Link href="/curriculum">
+
+<div className="bg-white rounded-3xl shadow-xl p-8 cursor-pointer hover:scale-105 transition">
+
+
+<div className="text-5xl mb-4">
+📚
+</div>
+
+
+<h3 className="text-2xl font-bold">
+
+المناهج
+
+</h3>
+
+
+<p>
+ابدأ التعلم
+</p>
+
+
+</div>
+
+</Link>
+
+
+
+
+
+
+
+<Link href="/quizzes">
+
+<div className="bg-white rounded-3xl shadow-xl p-8 cursor-pointer hover:scale-105 transition">
+
+
+<div className="text-5xl mb-4">
+📝
+</div>
+
+
+<h3 className="text-2xl font-bold">
+
+الاختبارات
+
+</h3>
+
+
+<p>
+اختبر نفسك
+</p>
+
+
+</div>
+
+</Link>
+
+
+
+
+
+
+
+<Link href="/student-results">
+
+<div className="bg-white rounded-3xl shadow-xl p-8 cursor-pointer hover:scale-105 transition">
+
+
+<div className="text-5xl mb-4">
+📊
+</div>
+
+
+<h3 className="text-2xl font-bold">
+
+نتائجي
+
+</h3>
+
+
+<p>
+شاهد درجاتك
+</p>
+
+
+</div>
+
+</Link>
+
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+</main>
+
+
+);
+
+
 }

@@ -4,28 +4,42 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/app/lib/supabase";
 import { useParams } from "next/navigation";
 
+
 export default function QuizPage() {
+
 
   const params = useParams();
 
   const id = Number(params.id);
 
 
+
   const [questions, setQuestions] = useState<any[]>([]);
   const [current, setCurrent] = useState(0);
+
   const [selectedAnswer, setSelectedAnswer] = useState("");
+
   const [checked, setChecked] = useState(false);
+
+  const [isCorrect, setIsCorrect] = useState(false);
+
   const [score, setScore] = useState(0);
+
   const [finished, setFinished] = useState(false);
+
   const [student, setStudent] = useState<any>(null);
+
+
 
 
 
   useEffect(() => {
 
+
     const savedStudent = localStorage.getItem("student");
 
-    if (savedStudent) {
+
+    if(savedStudent){
 
       setStudent(JSON.parse(savedStudent));
 
@@ -41,18 +55,19 @@ export default function QuizPage() {
 
 
 
-  async function getQuestions() {
+
+  async function getQuestions(){
 
 
-    const { data, error } = await supabase
+    const {data,error}= await supabase
       .from("quizzes")
       .select("*")
-      .eq("lesson_id", id)
-      .order("id", { ascending: true });
+      .eq("lesson_id",id)
+      .order("id",{ascending:true});
 
 
 
-    if (error) {
+    if(error){
 
       console.log(error);
       return;
@@ -60,7 +75,9 @@ export default function QuizPage() {
     }
 
 
+
     setQuestions(data || []);
+
 
   }
 
@@ -69,101 +86,59 @@ export default function QuizPage() {
 
 
 
-  async function saveResult(finalScore: number) {
 
 
-    if (!student) {
+  async function saveResult(finalScore:number){
 
-      console.log("لا يوجد طالب");
-      return;
 
-    }
+    if(!student) return;
 
 
 
-
-    const { data: oldResult, error: searchError } = await supabase
+    const {data:oldResult}=await supabase
       .from("results")
       .select("*")
-      .eq("student_id", student.id)
-      .eq("lesson_id", id)
+      .eq("student_id",student.id)
+      .eq("lesson_id",id)
       .single();
 
 
 
 
-    if (searchError && searchError.code !== "PGRST116") {
 
-      console.log(searchError);
-      return;
-
-    }
+    if(oldResult){
 
 
+      await supabase
+      .from("results")
+      .update({
 
+        score:Math.max(oldResult.score,finalScore),
 
+        total_questions:questions.length
 
-    if (oldResult) {
-
-
-      const { error } = await supabase
-        .from("results")
-        .update({
-
-          score: Math.max(oldResult.score, finalScore),
-
-          total_questions: questions.length
-
-        })
-        .eq("id", oldResult.id);
+      })
+      .eq("id",oldResult.id);
 
 
 
-      if (error) {
-
-        console.log(error);
-
-      } else {
-
-        console.log("تم تحديث النتيجة");
-
-      }
+    }else{
 
 
 
-    } else {
+      await supabase
+      .from("results")
+      .insert([{
 
+        student_id:student.id,
 
+        lesson_id:id,
 
-      const { error } = await supabase
-        .from("results")
-        .insert([
+        score:finalScore,
 
-          {
+        total_questions:questions.length
 
-            student_id: student.id,
-
-            lesson_id: id,
-
-            score: finalScore,
-
-            total_questions: questions.length
-
-          }
-
-        ]);
-
-
-
-      if (error) {
-
-        console.log(error);
-
-      } else {
-
-        console.log("تم حفظ النتيجة");
-
-      }
+      }]);
 
 
 
@@ -179,21 +154,29 @@ export default function QuizPage() {
 
 
 
-  function checkAnswer() {
+
+  function checkAnswer(){
 
 
-    if (!selectedAnswer) {
+    if(!selectedAnswer){
 
-      alert("اختر إجابة");
-
+      alert("اختر إجابة أولا");
       return;
 
     }
+
 
 
     setChecked(true);
 
 
+
+    setIsCorrect(
+      selectedAnswer === questions[current].correct_answer
+    );
+
+
+
   }
 
 
@@ -204,52 +187,44 @@ export default function QuizPage() {
 
 
 
-  async function nextQuestion() {
-
-
-    let finalScore = score;
+ async function nextQuestion(){
 
 
 
-    if (selectedAnswer === questions[current].correct_answer) {
-
-      finalScore = score + 1;
-
-    }
+    let newScore = score;
 
 
 
-    if (finalScore > questions.length) {
+    if(isCorrect){
 
-      finalScore = questions.length;
+      newScore++;
 
     }
 
 
 
 
-
-    if (current + 1 < questions.length) {
-
+    if(current + 1 < questions.length){
 
 
-      setScore(finalScore);
+      setScore(newScore);
 
-      setCurrent(prev => prev + 1);
+      setCurrent(current+1);
 
       setSelectedAnswer("");
 
       setChecked(false);
 
-
-
-    } else {
+      setIsCorrect(false);
 
 
 
-      setScore(finalScore);
+    }else{
 
-      await saveResult(finalScore);
+
+      setScore(newScore);
+
+      await saveResult(newScore);
 
       setFinished(true);
 
@@ -258,9 +233,7 @@ export default function QuizPage() {
     }
 
 
-
-  }
-
+ }
 
 
 
@@ -268,36 +241,41 @@ export default function QuizPage() {
 
 
 
-  if (questions.length === 0) {
+
+ if(questions.length===0){
 
 
-    return (
+  return (
 
-      <div className="text-center mt-20 text-xl">
+    <div className="text-center mt-20 text-xl">
 
-        لا يوجد اختبار لهذا الدرس ❌
+      لا يوجد اختبار لهذا الدرس ❌
 
-      </div>
+    </div>
 
-    );
-
-  }
+  );
 
 
-
+ }
 
 
 
 
-  if (finished) {
 
 
-    return (
 
-      <div className="text-center mt-20">
+ if(finished){
 
 
-        <h1 className="text-3xl font-bold">
+  return (
+
+    <main className="min-h-screen bg-gray-100 flex items-center justify-center">
+
+
+      <div className="bg-white shadow-xl rounded-3xl p-10 text-center">
+
+
+        <h1 className="text-4xl font-black text-blue-900">
 
           🎉 انتهى الاختبار
 
@@ -305,188 +283,270 @@ export default function QuizPage() {
 
 
 
-        <p className="text-xl mt-5">
+        <p className="text-2xl mt-8">
 
-          درجتك {score} من {questions.length}
+          درجتك
 
         </p>
 
 
-      </div>
 
-    );
+        <p className="text-5xl font-bold text-green-600 mt-3">
 
-  }
+          {score} / {questions.length}
 
+        </p>
 
 
 
+        <p className="mt-5 text-gray-600 text-xl">
 
+          استمر في التعلم يا بطل 🚀
 
-
-  const question = questions[current];
-
-
-
-
-
-
-
-  return (
-
-
-    <main className="max-w-3xl mx-auto p-6 mt-10">
-
-
-
-      <h1 className="text-3xl font-bold text-center mb-8">
-
-        📝 اختبار الدرس
-
-      </h1>
-
-
-
-
-
-      <div className="bg-white shadow rounded-2xl p-6">
-
-
-
-
-
-        <h2 className="font-bold mb-5">
-
-          السؤال {current + 1} من {questions.length}
-
-        </h2>
-
-
-
-
-
-        <h3 className="text-xl mb-6">
-
-          {question.question}
-
-        </h3>
-
-
-
-
-
-
-
-        {[
-
-          ["option_a", question.option_a],
-
-          ["option_b", question.option_b],
-
-          ["option_c", question.option_c],
-
-          ["option_d", question.option_d]
-
-
-        ].map((item:any)=>(
-
-
-
-          <label key={item[0]} className="block mb-4">
-
-
-
-            <input
-
-              type="radio"
-
-              name="answer"
-
-              value={item[0]}
-
-              disabled={checked}
-
-              onChange={(e)=>setSelectedAnswer(e.target.value)}
-
-            />
-
-
-
-            <span className="mr-3">
-
-              {item[1]}
-
-            </span>
-
-
-
-          </label>
-
-
-
-        ))}
-
-
-
-
-
-
-
-
-        {!checked && (
-
-
-          <button
-
-            onClick={checkAnswer}
-
-            className="bg-blue-700 text-white px-6 py-3 rounded-xl mt-5"
-
-          >
-
-            تأكيد الإجابة
-
-          </button>
-
-
-        )}
-
-
-
-
-
-
-
-        {checked && (
-
-
-          <button
-
-            onClick={nextQuestion}
-
-            className="bg-green-700 text-white px-6 py-3 rounded-xl mt-5"
-
-          >
-
-            التالي ➡️
-
-          </button>
-
-
-        )}
-
-
+        </p>
 
 
 
       </div>
-
 
 
     </main>
 
-
   );
+
+
+ }
+
+
+
+
+
+
+
+ const question = questions[current];
+
+
+
+ const progress =
+ Math.round(((current+1)/questions.length)*100);
+
+
+
+
+
+
+
+ return (
+
+
+ <main
+ dir="rtl"
+ className="min-h-screen bg-gray-100 py-10 px-5"
+ >
+
+
+
+ <div className="max-w-3xl mx-auto">
+
+
+
+
+
+ <h1 className="text-3xl font-black text-center mb-8">
+
+ 📝 اختبار الدرس
+
+ </h1>
+
+
+
+
+
+ <div className="bg-white rounded-3xl shadow-xl p-8">
+
+
+
+
+
+ <div className="mb-6">
+
+
+ <div className="flex justify-between mb-2 font-bold">
+
+ <span>
+ السؤال {current+1} من {questions.length}
+ </span>
+
+
+ <span>
+ {progress}%
+ </span>
+
+
+ </div>
+
+
+
+ <div className="bg-gray-200 rounded-full h-3">
+
+ <div
+ className="bg-blue-600 h-3 rounded-full"
+ style={{width:`${progress}%`}}
+ ></div>
+
+
+ </div>
+
+
+ </div>
+
+
+
+
+
+
+
+ <h2 className="text-xl font-bold mb-8">
+
+ {question.question}
+
+ </h2>
+
+
+
+
+
+
+
+ {[
+
+ ["option_a",question.option_a],
+
+ ["option_b",question.option_b],
+
+ ["option_c",question.option_c],
+
+ ["option_d",question.option_d]
+
+ ].map((item:any)=>(
+
+
+ <label
+ key={item[0]}
+ className="block mb-4"
+ >
+
+
+ <input
+
+ type="radio"
+
+ name="answer"
+
+ value={item[0]}
+
+ disabled={checked}
+
+ onChange={(e)=>setSelectedAnswer(e.target.value)}
+
+ />
+
+
+
+ <span className="mr-3">
+
+ {item[1]}
+
+ </span>
+
+
+
+ </label>
+
+
+ ))}
+
+
+
+
+
+
+
+ {
+ checked &&
+
+ <div className={`mt-5 p-4 rounded-xl font-bold ${
+ isCorrect
+ ? "bg-green-100 text-green-700"
+ : "bg-red-100 text-red-700"
+ }`}>
+
+ {
+
+ isCorrect
+
+ ?
+
+ "✅ إجابة صحيحة"
+
+ :
+
+ "❌ إجابة خاطئة"
+
+ }
+
+
+ </div>
+
+ }
+
+
+
+
+
+
+ {
+ !checked ?
+
+ <button
+ onClick={checkAnswer}
+ className="bg-blue-700 text-white px-8 py-3 rounded-xl mt-6"
+ >
+
+ تأكيد الإجابة
+
+ </button>
+
+
+ :
+
+ <button
+ onClick={nextQuestion}
+ className="bg-green-700 text-white px-8 py-3 rounded-xl mt-6"
+ >
+
+ التالي ➡️
+
+ </button>
+
+
+ }
+
+
+
+
+
+
+ </div>
+
+
+ </div>
+
+
+ </main>
+
+
+ );
 
 
 }
