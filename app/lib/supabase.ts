@@ -1,10 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = "https://lvtjnummoxpqbomnnhxn.supabase.co";
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-const supabaseKey = "sb_publishable_sdywZspXFZDF_5osJj-wPQ_4eztdmW0";
+console.log("SUPABASE URL >>>", url);
+console.log("SUPABASE KEY >>>", key ? "FOUND" : "MISSING");
 
-export const supabase = createClient(
-  supabaseUrl,
-  supabaseKey
-);
+if (!url || !key) {
+  throw new Error("Supabase environment variables are missing");
+}
+
+export const supabase = createClient(url, key);

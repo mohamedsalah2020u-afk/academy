@@ -1,102 +1,130 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const navItems = [
+  { title: "الرئيسية", href: "/", active: true },
+  { title: "المناهج", href: "/curriculum", active: false },
+  { title: "الامتحانات", href: "/quizzes", active: false },
+  { title: "عن الأستاذ", href: "/about", active: false },
+  { title: "تواصل معنا", href: "/contact", active: false },
+];
+
 export default function Header() {
   return (
     <header
       dir="rtl"
-      className="sticky top-0 z-50 bg-blue-950/90 backdrop-blur-md border-b border-white/10 shadow-xl"
+      className="sticky top-0 z-50 border-b border-white/10 bg-[#081A38]/90 backdrop-blur-xl"
     >
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
 
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-4">
+        {/* Brand */}
+        <Link href="/" className="flex items-center gap-3">
 
-        {/* الشعار */}
-        <div className="flex items-center gap-4">
-
-          <div className="relative">
-
-            <Image
-              src="/images/teacher.png"
-              alt="مستر محمد يوسف"
-              width={70}
-              height={70}
-              className="rounded-full border-4 border-yellow-400 shadow-lg"
-            />
-
-          </div>
+          <Image
+            src="/images/teacher.png"
+            alt="مستر محمد يوسف"
+            width={50}
+            height={50}
+            className="rounded-full border-2 border-[#D4AF37]"
+          />
 
           <div>
 
-            <h1 className="text-2xl font-extrabold text-white">
+            <h1 className="text-lg font-black text-white">
               أكاديمية مستر محمد يوسف
             </h1>
 
-            <p className="text-sm text-yellow-400 font-semibold">
-              التاريخ والدراسات الاجتماعية
-            </p>
+            <div className="mt-1 flex items-center gap-2 text-[11px] text-white/70">
+
+              <span className="text-[#D4AF37]">
+                التاريخ والدراسات الاجتماعية
+              </span>
+
+              <span>•</span>
+
+              <span>مدرسة لوكس سكول الخاصة</span>
+
+            </div>
 
           </div>
 
-        </div>
+        </Link>
 
+        {/* Navigation */}
+        <nav className="hidden lg:flex items-center gap-8">
 
-        {/* القائمة */}
-        <nav className="flex gap-7 font-semibold text-white">
+          {navItems.map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              className="group relative py-2 text-[15px] font-bold text-white/90 transition hover:text-white"
+            >
+              {item.title}
 
-          <a href="/" className="hover:text-yellow-400 transition duration-300">
-            الرئيسية
-          </a>
-
-          <a href="/curriculum" className="hover:text-yellow-400 transition duration-300">
-            المناهج
-          </a>
-
-          <a href="#" className="hover:text-yellow-400 transition duration-300">
-            الامتحانات
-          </a>
-
-          <a href="#" className="hover:text-yellow-400 transition duration-300">
-            عن الأستاذ
-          </a>
-
-          <a href="#" className="hover:text-yellow-400 transition duration-300">
-            تواصل معنا
-          </a>
+              <span
+                className={`absolute -bottom-[18px] left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#D4AF37] transition-all duration-300 ${
+                  item.active
+                    ? "w-full"
+                    : "w-0 group-hover:w-full"
+                }`}
+              />
+            </Link>
+          ))}
 
         </nav>
 
-
-        {/* البحث والدخول */}
+        {/* Right Side */}
         <div className="flex items-center gap-3">
 
-          <input
-            type="text"
-            placeholder="ابحث عن درس..."
-            className="
-            bg-white/95
-            text-black
-            rounded-full
-            px-5
-            py-2
-            w-56
-            outline-none
-            shadow-md
-            "
-          />
+          <div className="relative hidden md:block">
 
+            <input
+              placeholder="ابحث عن درس..."
+              className="
+                h-10
+                w-52
+                rounded-full
+                border
+                border-white/10
+                bg-white/95
+                px-5
+                pr-10
+                text-sm
+                outline-none
+                transition-all
+                duration-300
+                focus:w-64
+                focus:border-[#D4AF37]
+              "
+            />
+
+            <svg
+              className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+
+          </div>
 
           <Link
             href="/login"
             className="
-            bg-yellow-400
-            text-blue-950
-            px-6
-            py-2
-            rounded-full
-            font-bold
-            hover:bg-yellow-300
-            transition
-            shadow-lg
+              rounded-full
+              bg-[#D4AF37]
+              px-6
+              py-2.5
+              text-sm
+              font-black
+              text-[#081A38]
+              transition-all
+              duration-300
+              hover:bg-[#E9C96D]
+              hover:shadow-[0_0_20px_rgba(212,175,55,.35)]
             "
           >
             دخول
@@ -104,9 +132,7 @@ export default function Header() {
 
         </div>
 
-
       </div>
-
     </header>
   );
 }
