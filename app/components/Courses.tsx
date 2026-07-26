@@ -1,37 +1,37 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 const preparatory = [
   {
-    title: "Ø§Ù„ØµÙ Ø§Ù„Ø£ÙˆÙ„ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ÙŠ",
-    subtitle: "Ø§Ù„Ø¯Ø±Ø§Ø³Ø§Øª Ø§Ù„Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©",
+    title: "الصف الأول الإعدادي",
+    subtitle: "الدراسات الاجتماعية",
     href: "/curriculum/prep-1",
   },
   {
-    title: "Ø§Ù„ØµÙ Ø§Ù„Ø«Ø§Ù†ÙŠ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ÙŠ",
-    subtitle: "Ø§Ù„Ø¯Ø±Ø§Ø³Ø§Øª Ø§Ù„Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©",
+    title: "الصف الثاني الإعدادي",
+    subtitle: "الدراسات الاجتماعية",
     href: "/curriculum/prep-2",
   },
   {
-    title: "Ø§Ù„ØµÙ Ø§Ù„Ø«Ø§Ù„Ø« Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ÙŠ",
-    subtitle: "Ø§Ù„Ø¯Ø±Ø§Ø³Ø§Øª Ø§Ù„Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©",
+    title: "الصف الثالث الإعدادي",
+    subtitle: "الدراسات الاجتماعية",
     href: "/curriculum/prep-3",
   },
 ];
 
 const secondary = [
   {
-    title: "Ø§Ù„ØµÙ Ø§Ù„Ø£ÙˆÙ„ Ø§Ù„Ø«Ø§Ù†ÙˆÙŠ",
-    subtitle: "Ø¹Ø§Ù… â€¢ Ø¨ÙƒØ§Ù„ÙˆØ±ÙŠØ§",
+    title: "الصف الأول الثانوي",
+    subtitle: "عام • بكالوريا",
     href: "/curriculum/sec-1",
   },
   {
-    title: "Ø§Ù„ØµÙ Ø§Ù„Ø«Ø§Ù†ÙŠ Ø§Ù„Ø«Ø§Ù†ÙˆÙŠ",
-    subtitle: "Ø¹Ø§Ù… â€¢ Ø¨ÙƒØ§Ù„ÙˆØ±ÙŠØ§",
-    href: "/curriculum/secondary-2",
+    title: "الصف الثاني الثانوي",
+    subtitle: "عام • بكالوريا",
+    href: "/curriculum/sec-2",
   },
   {
-    title: "Ø§Ù„ØµÙ Ø§Ù„Ø«Ø§Ù„Ø« Ø§Ù„Ø«Ø§Ù†ÙˆÙŠ",
-    subtitle: "Ø§Ù„Ø«Ø§Ù†ÙˆÙŠØ© Ø§Ù„Ø¹Ø§Ù…Ø©",
+    title: "الصف الثالث الثانوي",
+    subtitle: "الثانوية العامة",
     href: "/curriculum/sec-3",
   },
 ];
@@ -45,28 +45,28 @@ export default function Courses() {
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="text-center">
           <span className="inline-flex rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-2 text-sm font-bold text-[#E7C76A]">
-            Ø§Ø¨Ø¯Ø£ Ø±Ø­Ù„ØªÙƒ Ø§Ù„ØªØ¹Ù„ÙŠÙ…ÙŠØ©
+            ابدأ رحلتك التعليمية
           </span>
 
           <h2 className="mt-6 text-4xl font-black text-white md:text-5xl">
-            Ø§Ø®ØªØ± Ø§Ù„Ù…Ø±Ø­Ù„Ø© Ø§Ù„Ø¯Ø±Ø§Ø³ÙŠØ©
+            اختر المرحلة الدراسية
           </h2>
 
           <p className="mx-auto mt-5 max-w-4xl whitespace-nowrap text-lg font-medium text-white/60">
-            Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ù†Ø§Ù‡Ø¬ØŒ Ø§Ù„Ø¯Ø±ÙˆØ³ØŒ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø§Øª ÙˆØ§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª ÙÙŠ ØªØ¬Ø±Ø¨Ø© Ù…ØµÙ…Ù…Ø© Ù„ØªÙƒÙˆÙ† Ø¨Ø³ÙŠØ·Ø© ÙˆØ³Ø±ÙŠØ¹Ø© ÙˆØ±Ø§Ù‚ÙŠØ©.
+            جميع المناهج، الدروس، المراجعات والاختبارات في تجربة مصممة لتكون بسيطة وسريعة وراقية.
           </p>
         </div>
 
-        {/* Ø§Ù„Ù…Ø±Ø­Ù„Ø© Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ÙŠØ© */}
+        {/* المرحلة الإعدادية */}
 
         <div className="mt-20">
           <div className="mb-8 flex items-center justify-between">
             <h3 className="text-3xl font-black text-[#E7C76A]">
-              Ø§Ù„Ù…Ø±Ø­Ù„Ø© Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯ÙŠØ©
+              المرحلة الإعدادية
             </h3>
 
             <span className="text-sm text-white/40">
-              3 ØµÙÙˆÙ
+              3 صفوف
             </span>
           </div>
 
@@ -84,7 +84,7 @@ export default function Courses() {
                 </div>
 
                 <span className="relative inline-flex rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-4 py-1 text-xs font-bold text-[#E7C76A]">
-                  Ø§Ù„Ø¯Ø±Ø§Ø³Ø§Øª Ø§Ù„Ø§Ø¬ØªÙ…Ø§Ø¹ÙŠØ©
+                  الدراسات الاجتماعية
                 </span>
 
                 <h4 className="relative mt-8 text-3xl font-black text-white">
@@ -92,33 +92,31 @@ export default function Courses() {
                 </h4>
 
                 <p className="relative mt-5 whitespace-nowrap text-base font-semibold text-white/70">
-                  Ù…Ø­ØªÙˆÙ‰ ÙƒØ§Ù…Ù„ ÙŠØ´Ù…Ù„ Ø§Ù„Ø¯Ø±ÙˆØ³ ÙˆØ§Ù„ÙˆØ§Ø¬Ø¨Ø§Øª ÙˆØ§Ù„Ø§Ø®ØªØ¨Ø§Ø±Ø§Øª
+                  محتوى كامل يشمل الدروس والواجبات والاختبارات
                 </p>
 
                 <div className="absolute bottom-8 right-8 flex flex-col items-start gap-3">
                   <span className="text-base font-bold text-white">
-                    Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ù†Ù‡Ø¬
+                    الدخول إلى المنهج
                   </span>
 
                   <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37]/40 text-[#D4AF37] transition-all duration-300 group-hover:bg-[#D4AF37] group-hover:text-[#07182F]">
-                    â†’
+                    →
                   </div>
                 </div>
               </Link>
             ))}
           </div>
-        </div>
-
-        {/* Ø§Ù„Ù…Ø±Ø­Ù„Ø© Ø§Ù„Ø«Ø§Ù†ÙˆÙŠØ© */}
+        </div>        {/* المرحلة الثانوية */}
 
         <div className="mt-20">
           <div className="mb-8 flex items-center justify-between">
             <h3 className="text-3xl font-black text-[#E7C76A]">
-              Ø§Ù„Ù…Ø±Ø­Ù„Ø© Ø§Ù„Ø«Ø§Ù†ÙˆÙŠØ©
+              المرحلة الثانوية
             </h3>
 
             <span className="text-sm text-white/40">
-              3 ØµÙÙˆÙ
+              3 صفوف
             </span>
           </div>
 
@@ -144,16 +142,16 @@ export default function Courses() {
                 </h4>
 
                 <p className="relative mt-5 whitespace-nowrap text-base font-semibold text-white/70">
-                  Ø´Ø±Ø­ ÙƒØ§Ù…Ù„ØŒ Ø§Ø®ØªØ¨Ø§Ø±Ø§ØªØŒ Ù…Ø±Ø§Ø¬Ø¹Ø§Øª ÙˆØ¯Ø¹Ù… Ù…Ø³ØªÙ…Ø±
+                  شرح كامل، اختبارات، مراجعات ودعم مستمر
                 </p>
 
                 <div className="absolute bottom-8 right-8 flex flex-col items-start gap-3">
                   <span className="text-base font-bold text-white">
-                    Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ù†Ù‡Ø¬
+                    الدخول إلى المنهج
                   </span>
 
                   <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D4AF37]/40 text-[#D4AF37] transition-all duration-300 group-hover:bg-[#D4AF37] group-hover:text-[#07182F]">
-                    â†’
+                    →
                   </div>
                 </div>
               </Link>
@@ -161,7 +159,7 @@ export default function Courses() {
           </div>
         </div>
 
-        {/* Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø§Øª Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ© */}
+        {/* المراجعات النهائية */}
 
         <div className="mt-24">
           <Link
@@ -171,20 +169,20 @@ export default function Courses() {
             <div className="absolute right-0 top-0 h-64 w-64 rounded-full bg-[#D4AF37]/10 blur-[120px]" />
 
             <span className="relative inline-flex rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-5 py-2 text-sm font-bold tracking-wide text-[#E7C76A]">
-              Ø§Ø³ØªØ¹Ø¯Ø§Ø¯ ÙƒØ§Ù…Ù„ Ù„Ù„Ø§Ù…ØªØ­Ø§Ù†Ø§Øª
+              استعداد كامل للامتحانات
             </span>
 
             <h3 className="relative mt-6 text-4xl font-black text-white md:text-5xl">
-              Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø§Øª Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠØ©
+              المراجعات النهائية
             </h3>
 
             <p className="relative mt-5 max-w-2xl text-lg leading-8 text-white/70">
-              Ù…Ø±Ø§Ø¬Ø¹Ø§Øª Ø´Ø§Ù…Ù„Ø©ØŒ Ø¨Ù†Ùƒ Ø£Ø³Ø¦Ù„Ø©ØŒ ØªØ¯Ø±ÙŠØ¨Ø§Øª Ù…ÙƒØ«ÙØ©ØŒ ÙˆÙ„ÙŠØ§Ù„ÙŠ Ø§Ù„Ø§Ù…ØªØ­Ø§Ù† Ù„Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø£ÙØ¶Ù„ Ø£Ø¯Ø§Ø¡.
+              مراجعات شاملة، بنك أسئلة، تدريبات مكثفة، وليالي الامتحان للوصول إلى أفضل أداء.
             </p>
 
             <div className="relative mt-10 inline-flex items-center gap-3 rounded-full bg-[#D4AF37] px-7 py-3 font-bold text-[#07182F] transition-all duration-300 group-hover:gap-5">
-              Ø§Ø¨Ø¯Ø£ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©
-              <span>â†’</span>
+              ابدأ المراجعة
+              <span>→</span>
             </div>
           </Link>
         </div>
