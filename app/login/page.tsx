@@ -24,12 +24,6 @@ export default function LoginPage() {
       .eq("phone", phone)
       .single();
 
-    console.log("=================================");
-    console.log("رقم الهاتف المدخل:", phone);
-    console.log("بيانات المستخدم:", student);
-    console.log("الخطأ:", error);
-    console.log("=================================");
-
     setLoading(false);
 
     if (error || !student) {
@@ -37,28 +31,30 @@ export default function LoginPage() {
       return;
     }
 
+    console.log("بيانات المستخدم:", student);
+    console.log("Role:", student.role);
+
     localStorage.setItem("student", JSON.stringify(student));
 
     if (student.role === "teacher") {
-      router.push("/teacher-dashboard");
+      router.push("/admin");
     } else {
       router.push("/student/dashboard");
     }
   }
 
   return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-      <div className="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md text-right">
-
-        <h1 className="text-3xl font-bold text-center mb-2">
+    <main className="min-h-screen flex items-center justify-center bg-gray-100 p-6">
+      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+        <h1 className="mb-2 text-center text-3xl font-black">
           🎓 أكاديمية مستر محمد يوسف
         </h1>
 
-        <p className="text-center text-gray-500 mb-8">
+        <p className="mb-8 text-center text-gray-500">
           سجل الدخول برقم الهاتف
         </p>
 
-        <label className="block mb-2 font-bold">
+        <label className="mb-2 block font-bold">
           رقم الهاتف
         </label>
 
@@ -66,18 +62,17 @@ export default function LoginPage() {
           type="text"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="w-full border p-3 rounded-xl mb-6"
           placeholder="اكتب رقم الهاتف"
+          className="mb-6 w-full rounded-xl border p-3"
         />
 
         <button
           onClick={loginStudent}
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-xl"
+          className="w-full rounded-xl bg-blue-600 p-3 font-bold text-white hover:bg-blue-700"
         >
-          {loading ? "جاري الدخول..." : "دخول"}
+          {loading ? "جارٍ الدخول..." : "دخول"}
         </button>
-
       </div>
     </main>
   );

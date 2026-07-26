@@ -1,5 +1,9 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { getSettings } from "@/app/lib/settings";
 
 const navItems = [
   { title: "الرئيسية", href: "/", active: true },
@@ -10,31 +14,54 @@ const navItems = [
 ];
 
 export default function Header() {
+  const [logo, setLogo] = useState("/images/teacher.png");
+  const [academyName, setAcademyName] = useState(
+    "أكاديمية مستر محمد يوسف"
+  );
+
+  useEffect(() => {
+    async function loadSettings() {
+      const settings = await getSettings();
+
+      if (!settings) return;
+
+      if (settings.logo_url && settings.logo_url.trim() !== "") {
+        setLogo(settings.logo_url);
+      }
+
+      if (settings.academy_name) {
+        setAcademyName(settings.academy_name);
+      }
+    }
+
+    loadSettings();
+  }, []);
+
   return (
     <header
       dir="rtl"
       className="sticky top-0 z-50 border-b border-white/10 bg-[#081A38]/90 backdrop-blur-xl"
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex h-[90px] max-w-7xl items-center justify-between px-6">
 
-        {/* Brand */}
-        <Link href="/" className="flex items-center gap-3">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-4">
 
           <Image
-            src="/images/teacher.png"
-            alt="مستر محمد يوسف"
-            width={50}
-            height={50}
-            className="rounded-full border-2 border-[#D4AF37]"
+            src={logo}
+            alt={academyName}
+            width={72}
+            height={72}
+            className="rounded-full border-2 border-[#D4AF37] bg-white object-cover shadow-lg"
           />
 
           <div>
 
-            <h1 className="text-lg font-black text-white">
-              أكاديمية مستر محمد يوسف
+            <h1 className="text-xl font-black text-white">
+              {academyName}
             </h1>
 
-            <div className="mt-1 flex items-center gap-2 text-[11px] text-white/70">
+            <div className="mt-1 flex items-center gap-2 text-xs text-white/70">
 
               <span className="text-[#D4AF37]">
                 التاريخ والدراسات الاجتماعية
@@ -51,8 +78,7 @@ export default function Header() {
         </Link>
 
         {/* Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
-
+        <nav className="hidden items-center gap-8 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.title}
@@ -62,7 +88,7 @@ export default function Header() {
               {item.title}
 
               <span
-                className={`absolute -bottom-[18px] left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#D4AF37] transition-all duration-300 ${
+                className={`absolute -bottom-[20px] left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-[#D4AF37] transition-all duration-300 ${
                   item.active
                     ? "w-full"
                     : "w-0 group-hover:w-full"
@@ -70,10 +96,9 @@ export default function Header() {
               />
             </Link>
           ))}
-
         </nav>
 
-        {/* Right Side */}
+        {/* Right */}
         <div className="flex items-center gap-3">
 
           <div className="relative hidden md:block">
@@ -81,8 +106,8 @@ export default function Header() {
             <input
               placeholder="ابحث عن درس..."
               className="
-                h-10
-                w-52
+                h-11
+                w-56
                 rounded-full
                 border
                 border-white/10
@@ -93,7 +118,7 @@ export default function Header() {
                 outline-none
                 transition-all
                 duration-300
-                focus:w-64
+                focus:w-72
                 focus:border-[#D4AF37]
               "
             />
@@ -116,8 +141,8 @@ export default function Header() {
             className="
               rounded-full
               bg-[#D4AF37]
-              px-6
-              py-2.5
+              px-7
+              py-3
               text-sm
               font-black
               text-[#081A38]

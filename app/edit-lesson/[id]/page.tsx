@@ -1,304 +1,130 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/app/lib/supabase";
 
+type Lesson = {
+  id: number;
+  title: string;
+  description: string;
+  grade: string;
+  unit: string;
+};
 
-export default function EditLessonPage() {
-
-
-  const params = useParams();
-  const router = useRouter();
-
-  const id = params.id;
-
-
-
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [unit, setUnit] = useState("الوحدة الأولى");
-  const [videoUrl, setVideoUrl] = useState("");
-  const [pdfUrl, setPdfUrl] = useState("");
+export default function AdminLessonsPage() {
+  const [lessons, setLessons] = useState<Lesson[]>([]);
   const [loading, setLoading] = useState(true);
 
+  async function getLessons() {
+    const { data, error } = await supabase
+      .from("lessons")
+      .select("*")
+      .order("id", { ascending: true });
 
+    if (error) {
+      console.log(error);
+      alert(error.message);
+      setLoading(false);
+      return;
+    }
+
+    setLessons(data || []);
+    setLoading(false);
+  }
 
   useEffect(() => {
+    getLessons();
+  }, []);
 
-    async function getLesson(){
-
-      const { data, error } = await supabase
-        .from("lessons")
-        .select("*")
-        .eq("id", id)
-        .single();
-
-
-      if(error){
-
-        console.log(error);
-        return;
-
-      }
-
-
-      setTitle(data.title);
-      setDescription(data.description);
-      setUnit(data.unit);
-      setVideoUrl(data.video_url || "");
-      setPdfUrl(data.file_url || "");
-
-      setLoading(false);
-
-    }
-
-
-    if(id){
-      getLesson();
-    }
-
-
-  }, [id]);
-
-
-
-
-
-  async function updateLesson(){
-
+  async function deleteLesson(id: number) {
+    const ok = confirm("هل تريد حذف هذا الدرس؟");
+    if (!ok) return;
 
     const { error } = await supabase
       .from("lessons")
-      .update({
-
-        title,
-        description,
-        unit,
-        video_url: videoUrl,
-        file_url: pdfUrl,
-
-      })
+      .delete()
       .eq("id", id);
 
-
-
-    if(error){
-
+    if (error) {
       alert(error.message);
       return;
-
     }
 
-
-
-    alert("✅ تم تعديل الدرس بنجاح");
-
-
-    router.push("/manage-lessons");
-
-
+    alert("✅ تم حذف الدرس");
+    getLessons();
   }
 
-
-
-
-
-  if(loading){
-
+  if (loading) {
     return (
-
-      <main className="min-h-screen flex items-center justify-center">
-
-        جاري تحميل بيانات الدرس...
-
-      </main>
-
+      <div className="min-h-screen flex items-center justify-center text-2xl text-white">
+        جاري تحميل الدروس...
+      </div>
     );
-
   }
-
-
-
 
   return (
+    <div dir="rtl" className="space-y-8">
+      <div className="flex items-center justify-between">
+        <h1 className="text-4xl font-black text-[#D4AF37]">
+          📚 إدارة الدروس
+        </h1>
 
-    <main
-      dir="rtl"
-      className="min-h-screen bg-gray-100 p-6"
-    >
-
-
-      <div className="max-w-2xl mx-auto">
-
-
-
-        <div
-          className="
-          bg-yellow-500
-          text-white
-          rounded-3xl
-          p-6
-          mb-6
-          shadow-xl
-          "
+        <Link
+          href="/admin/lessons/new"
+          className="bg-[#D4AF37] hover:bg-[#c9a432] text-black px-6 py-3 rounded-xl font-bold transition"
         >
-
-          <h1 className="text-3xl font-black">
-            ✏️ تعديل الدرس
-          </h1>
-
-          <p className="mt-2">
-            أكاديمية مستر محمد يوسف
-          </p>
-
-
-        </div>
-
-
-
-
-
-
-        <div
-          className="
-          bg-white
-          rounded-3xl
-          shadow-xl
-          p-8
-          "
-        >
-
-
-
-          <input
-            type="text"
-            placeholder="عنوان الدرس"
-            className="w-full border p-3 rounded-xl mb-4"
-            value={title}
-            onChange={(e)=>setTitle(e.target.value)}
-          />
-
-
-
-          <textarea
-            placeholder="وصف الدرس"
-            className="w-full border p-3 rounded-xl mb-4 h-32"
-            value={description}
-            onChange={(e)=>setDescription(e.target.value)}
-          />
-
-
-
-          <select
-            className="w-full border p-3 rounded-xl mb-4"
-            value={unit}
-            onChange={(e)=>setUnit(e.target.value)}
-          >
-
-            <option>الوحدة الأولى</option>
-            <option>الوحدة الثانية</option>
-            <option>الوحدة الثالثة</option>
-            <option>الوحدة الرابعة</option>
-
-          </select>
-
-
-
-
-          <input
-            type="text"
-            value="الصف الثالث الإعدادي"
-            disabled
-            className="
-            w-full
-            border
-            p-3
-            rounded-xl
-            mb-4
-            bg-gray-100
-            "
-          />
-
-
-
-
-
-          <input
-            type="text"
-            placeholder="رابط الفيديو"
-            className="w-full border p-3 rounded-xl mb-4"
-            value={videoUrl}
-            onChange={(e)=>setVideoUrl(e.target.value)}
-          />
-
-
-
-
-
-          <input
-            type="text"
-            placeholder="رابط PDF"
-            className="w-full border p-3 rounded-xl mb-6"
-            value={pdfUrl}
-            onChange={(e)=>setPdfUrl(e.target.value)}
-          />
-
-
-
-
-
-
-          <button
-            onClick={updateLesson}
-            className="
-            w-full
-            bg-yellow-500
-            hover:bg-yellow-600
-            text-white
-            p-3
-            rounded-xl
-            font-bold
-            text-lg
-            "
-          >
-
-            💾 حفظ التعديل
-
-          </button>
-
-
-
-
-          <Link
-            href="/manage-lessons"
-            className="
-            block
-            text-center
-            mt-4
-            bg-gray-700
-            text-white
-            p-3
-            rounded-xl
-            "
-          >
-
-            ⬅ العودة لإدارة الدروس
-
-          </Link>
-
-
-
-        </div>
-
-
-
+          ➕ إضافة درس
+        </Link>
       </div>
 
+      <div className="grid gap-6">
+        {lessons.map((lesson) => (
+          <div
+            key={lesson.id}
+            className="bg-[#1a1a2e] border border-white/10 rounded-2xl p-6"
+          >
+            <h2 className="text-2xl font-black text-[#D4AF37] mb-3">
+              {lesson.title}
+            </h2>
 
-    </main>
+            <p className="text-white/70">
+              📖 {lesson.unit || "بدون وحدة"}
+            </p>
 
+            <p className="text-white/70">
+              🎓 {lesson.grade}
+            </p>
+
+            <p className="text-white/50 my-4">
+              {lesson.description}
+            </p>
+
+            <div className="flex gap-4">
+              <Link
+                href={`/lesson/${lesson.id}`}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl font-bold transition"
+              >
+                👁 مشاهدة
+              </Link>
+
+              <Link
+                href={`/admin/lessons/edit/${lesson.id}`}
+                className="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-3 rounded-xl font-bold transition"
+              >
+                ✏️ تعديل
+              </Link>
+
+              <button
+                onClick={() => deleteLesson(lesson.id)}
+                className="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-xl font-bold transition"
+              >
+                🗑 حذف
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
-
 }

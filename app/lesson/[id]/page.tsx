@@ -19,7 +19,7 @@ interface Lesson {
 
 interface Unit {
   id: number;
-  name: string;
+  title: string;
 }
 
 interface Comment {
@@ -103,9 +103,11 @@ export default function LessonPage() {
         if (unitData) setUnit(unitData);
       }
 
+      // جلب الدرس السابق من نفس الوحدة فقط
       const { data: prev } = await supabase
         .from("lessons")
         .select("*")
+        .eq("unit_id", lessonData.unit_id)
         .lt("lesson_order", lessonData.lesson_order)
         .order("lesson_order", { ascending: false })
         .limit(1)
@@ -113,9 +115,11 @@ export default function LessonPage() {
 
       if (prev) setPrevLesson(prev);
 
+      // جلب الدرس التالي من نفس الوحدة فقط
       const { data: next } = await supabase
         .from("lessons")
         .select("*")
+        .eq("unit_id", lessonData.unit_id)
         .gt("lesson_order", lessonData.lesson_order)
         .order("lesson_order", { ascending: true })
         .limit(1)
@@ -339,10 +343,10 @@ export default function LessonPage() {
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4" dir="rtl">
       <div className="max-w-4xl mx-auto">
-        {(unit?.name || lesson.unit) && (
+        {(unit?.title || lesson.unit) && (
           <div className="mb-4">
             <span className="inline-block bg-blue-100 text-blue-700 text-sm px-3 py-1 rounded-full font-bold">
-              📚 {unit?.name || lesson.unit}
+              📚 {unit?.title || lesson.unit}
             </span>
           </div>
         )}

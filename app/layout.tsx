@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
-import Header from "./components/Header";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -21,7 +20,6 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <body className={cairo.className}>
-        <Header />
         {children}
       </body>
     </html>

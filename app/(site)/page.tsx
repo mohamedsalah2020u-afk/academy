@@ -1,10 +1,10 @@
-import Hero from "./components/Hero";
-import Courses from "./components/Courses";
-import Features from "./components/Features";
-import Message from "./components/Message";
-import About from "./components/About";
-import Testimonials from "./components/Testimonials";
-import Footer from "./components/Footer";
+import Hero from "../components/Hero";
+import Courses from "../components/Courses";
+import Features from "../components/Features";
+import Message from "../components/Message";
+import About from "../components/About";
+import Testimonials from "../components/Testimonials";
+import Footer from "../components/Footer";
 
 export default function Home() {
   return (
