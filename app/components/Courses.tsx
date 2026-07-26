@@ -27,7 +27,7 @@ const secondary = [
   {
     title: "الصف الثاني الثانوي",
     subtitle: "عام • بكالوريا",
-    href: "/curriculum/sec-2",
+    href: "/curriculum/secondary-2",
   },
   {
     title: "الصف الثالث الثانوي",
@@ -57,17 +57,13 @@ export default function Courses() {
           </p>
         </div>
 
-        {/* المرحلة الإعدادية */}
-
         <div className="mt-20">
           <div className="mb-8 flex items-center justify-between">
             <h3 className="text-3xl font-black text-[#E7C76A]">
               المرحلة الإعدادية
             </h3>
 
-            <span className="text-sm text-white/40">
-              3 صفوف
-            </span>
+            <span className="text-sm text-white/40">3 صفوف</span>
           </div>
 
           <div className="flex gap-6 overflow-x-auto pb-4">
@@ -107,7 +103,7 @@ export default function Courses() {
               </Link>
             ))}
           </div>
-        </div>        {/* المرحلة الثانوية */}
+        </div>
 
         <div className="mt-20">
           <div className="mb-8 flex items-center justify-between">
@@ -115,9 +111,7 @@ export default function Courses() {
               المرحلة الثانوية
             </h3>
 
-            <span className="text-sm text-white/40">
-              3 صفوف
-            </span>
+            <span className="text-sm text-white/40">3 صفوف</span>
           </div>
 
           <div className="flex gap-6 overflow-x-auto pb-4">
@@ -158,8 +152,6 @@ export default function Courses() {
             ))}
           </div>
         </div>
-
-        {/* المراجعات النهائية */}
 
         <div className="mt-24">
           <Link
