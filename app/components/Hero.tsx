@@ -4,7 +4,6 @@ import Link from "next/link";
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#07182F]">
-      {/* Background */}
       <div
         className="absolute inset-0 z-0 bg-cover bg-center"
         style={{
@@ -12,28 +11,25 @@ export default function Hero() {
         }}
       />
 
-      {/* Overlay */}
-      <div className="absolute inset-0 z-10 bg-[#07182F]/20" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#07182F]/45 via-[#07182F]/35 to-[#07182F]/95" />
 
-      {/* Glow */}
-      <div className="absolute left-1/2 top-[45%] z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/15 blur-[120px]" />
+      <div className="absolute left-1/2 top-1/2 z-10 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/15 blur-[130px]" />
 
-      <div className="relative z-20 mx-auto flex min-h-[650px] max-w-7xl flex-col items-center px-6 pt-6 pb-8 text-center">
+      <div className="absolute right-0 top-0 z-10 h-[280px] w-[280px] rounded-full bg-blue-600/10 blur-[110px]" />
 
-        {/* Main Quote */}
-        <h1 className="mt-2 text-[2rem] font-black leading-tight text-[#E7C76A] drop-shadow-lg sm:text-[2.8rem] lg:text-[4.2rem] whitespace-normal lg:whitespace-nowrap">
-          بِسْمِ اللهِ نَبْدَأُ وَبِالْعِلْمِ نَرْتَقِي
+      <div className="relative z-20 mx-auto flex min-h-[610px] max-w-7xl flex-col items-center justify-center px-6 py-10 text-center">
+        <h1 className="text-[2rem] font-black leading-tight text-[#E7C76A] drop-shadow-[0_0_20px_rgba(212,175,55,.3)] sm:text-[2.8rem] lg:text-[4rem]">
+          بِسْمِ اللهِ نَبْدَأُ
+          <br className="sm:hidden" />
+          <span className="sm:mr-4"> وَبِالْعِلْمِ نَرْتَقِي</span>
         </h1>
 
         <div className="mt-4 h-px w-40 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
 
-        {/* Teacher */}
-        <div className="relative mt-5">
+        <div className="relative mt-6">
+          <div className="absolute -inset-4 rounded-[200px] bg-gradient-to-br from-[#D4AF37]/25 to-blue-600/20 blur-3xl" />
 
-          <div className="absolute inset-0 scale-105 rounded-t-[180px] rounded-b-[24px] border border-[#D4AF37]/30" />
-
-          <div className="relative h-[390px] w-[300px] overflow-hidden rounded-t-[180px] rounded-b-[24px] border border-[#D4AF37]/45 bg-[#08182F]/10 backdrop-blur-sm shadow-[0_25px_60px_rgba(0,0,0,.45)]">
-
+          <div className="relative h-[330px] w-[255px] overflow-hidden rounded-t-[150px] rounded-b-[26px] border border-[#D4AF37]/45 bg-white/5 shadow-[0_25px_60px_rgba(0,0,0,.45)] backdrop-blur-xl sm:h-[360px] sm:w-[275px]">
             <Image
               src="/images/teacher.png"
               alt="مستر محمد يوسف"
@@ -43,65 +39,55 @@ export default function Hero() {
             />
 
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07182F] via-[#07182F]/40 to-transparent" />
-
           </div>
 
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full border border-[#D4AF37]/40 bg-[#07182F] p-2">
             <div className="h-2 w-2 rounded-full bg-[#D4AF37]" />
           </div>
-
         </div>
 
-        {/* Name */}
         <h2 className="mt-5 text-3xl font-black text-white lg:text-4xl">
           مستر محمد يوسف
         </h2>
 
-        {/* Subtitle */}
-        <p className="mt-2 text-lg text-[#E7C76A]">
+        <p className="mt-2 text-base font-semibold text-[#E7C76A] sm:text-lg">
           مدرس التاريخ والدراسات الاجتماعية
         </p>
 
-        {/* Quote */}
-        <p className="mt-5 max-w-2xl text-lg leading-9 text-white/90 lg:text-xl">
-          ❝ كل حضارة تبدأ بقصة،
-          <br className="hidden sm:block" />
-          وكل قصة تبدأ بفهم التاريخ. ❞
+        <p className="mt-4 max-w-2xl text-base leading-8 text-white/90 sm:text-lg">
+          التاريخ ليس حفظ أحداث...
+          <br className="sm:hidden" />
+          <span className="sm:mr-2">بل فهم كيف تشكّل الحاضر.</span>
         </p>
 
-        {/* Buttons */}
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Link
-            href="/"
-            className="rounded-full bg-[#D4AF37] px-8 py-3 font-bold text-[#07182F] transition hover:-translate-y-1 hover:bg-[#E9C96C]"
+            href="/curriculum-select"
+            className="rounded-full bg-[#D4AF37] px-8 py-3 font-black text-[#07182F] transition-all duration-300 hover:-translate-y-1 hover:bg-[#E9C96C] hover:shadow-[0_15px_40px_rgba(212,175,55,.35)]"
           >
-            ابدأ رحلتك الآن
+            ابدأ رحلتك التعليمية
           </Link>
 
           <Link
-            href="/"
-            className="rounded-full border border-[#D4AF37]/50 bg-white/5 px-8 py-3 font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
+            href="/about"
+            className="rounded-full border border-[#D4AF37]/50 bg-white/5 px-8 py-3 font-bold text-white backdrop-blur-sm transition hover:border-[#D4AF37] hover:bg-white/10"
           >
-            تصفح المناهج
+            تعرّف على الأستاذ
           </Link>
-
         </div>
 
-        {/* Features */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-white/80">
-          <span>شرح مبسط</span>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm text-white/80">
+          <span>📖 شرح مبسط</span>
           <span className="text-[#D4AF37]">•</span>
-          <span>مراجعات شاملة</span>
+          <span>📝 مراجعات شاملة</span>
           <span className="text-[#D4AF37]">•</span>
-          <span>اختبارات تفاعلية</span>
+          <span>🎯 اختبارات تفاعلية</span>
           <span className="text-[#D4AF37]">•</span>
-          <span>متابعة مستمرة</span>
+          <span>👨‍🏫 متابعة مستمرة</span>
         </div>
-
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#07182F] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#07182F] to-transparent" />
     </section>
   );
 }

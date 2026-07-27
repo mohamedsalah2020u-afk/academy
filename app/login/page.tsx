@@ -44,7 +44,7 @@ export default function LoginPage() {
       return;
     }
 
-    if (student.password && student.password !== password) {
+    if (student.password !== password) {
       setError("كلمة المرور غير صحيحة");
       return;
     }
@@ -73,7 +73,7 @@ export default function LoginPage() {
               🎓
             </div>
 
-            <h1 className="mt-5 text-2xl font-black text-white sm:text-3xl">
+            <h1 className="whitespace-nowrap text-sm font-black text-white sm:text-base lg:text-lg">
               أكاديمية مستر محمد يوسف
             </h1>
 
