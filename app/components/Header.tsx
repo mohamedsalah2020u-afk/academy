@@ -8,7 +8,7 @@ import { getSettings } from "@/app/lib/settings";
 
 const navItems = [
   { title: "الرئيسية", href: "/" },
-  { title: "المناهج", href: "/curriculum" },
+  { title: "المناهج", href: "/curriculum-select" },
   { title: "الامتحانات", href: "/quizzes" },
   { title: "عن الأستاذ", href: "/about" },
   { title: "تواصل معنا", href: "/contact" },
@@ -19,8 +19,9 @@ function isNavItemActive(pathname: string, href: string) {
     return pathname === "/";
   }
 
-  if (href === "/curriculum") {
+  if (href === "/curriculum-select") {
     return (
+      pathname.startsWith("/curriculum-select") ||
       pathname.startsWith("/curriculum") ||
       pathname.startsWith("/lesson") ||
       pathname.startsWith("/lessons")
