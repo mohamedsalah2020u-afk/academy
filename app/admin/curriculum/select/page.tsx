@@ -1,0 +1,162 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "المناهج الدراسية | أكاديمية مستر محمد يوسف",
+  description:
+    "اختر صفك الدراسي وابدأ رحلتك التعليمية مع أكاديمية مستر محمد يوسف في مادة التاريخ والدراسات الاجتماعية.",
+};
+
+const stages = [
+  {
+    title: "المرحلة الإعدادية",
+    icon: "📚",
+    grades: [
+      {
+        href: "/curriculum/prep-1",
+        title: "الصف الأول الإعدادي",
+        subtitle: "الدراسات الاجتماعية",
+        color: "from-sky-500/20 to-blue-600/20",
+        border: "border-sky-400/30",
+        badge: "bg-sky-500/20 text-sky-300",
+      },
+      {
+        href: "/curriculum/prep-2",
+        title: "الصف الثاني الإعدادي",
+        subtitle: "الدراسات الاجتماعية",
+        color: "from-indigo-500/20 to-blue-600/20",
+        border: "border-indigo-400/30",
+        badge: "bg-indigo-500/20 text-indigo-300",
+      },
+      {
+        href: "/curriculum/prep-3",
+        title: "الصف الثالث الإعدادي",
+        subtitle: "الدراسات الاجتماعية",
+        color: "from-purple-500/20 to-indigo-600/20",
+        border: "border-purple-400/30",
+        badge: "bg-purple-500/20 text-purple-300",
+      },
+    ],
+  },
+  {
+    title: "المرحلة الثانوية",
+    icon: "🎓",
+    grades: [
+      {
+        href: "/curriculum/sec-1",
+        title: "الصف الأول الثانوي",
+        subtitle: "التاريخ",
+        color: "from-emerald-500/20 to-teal-600/20",
+        border: "border-emerald-400/30",
+        badge: "bg-emerald-500/20 text-emerald-300",
+      },
+      {
+        href: "/curriculum/sec-2",
+        title: "الصف الثاني الثانوي",
+        subtitle: "النظام العام",
+        color: "from-amber-500/20 to-orange-600/20",
+        border: "border-amber-400/30",
+        badge: "bg-amber-500/20 text-amber-300",
+      },
+      {
+        href: "/curriculum/sec-2-bac",
+        title: "الصف الثاني الثانوي",
+        subtitle: "نظام البكالوريا",
+        color: "from-rose-500/20 to-pink-600/20",
+        border: "border-rose-400/30",
+        badge: "bg-rose-500/20 text-rose-300",
+      },
+      {
+        href: "/curriculum/sec-3",
+        title: "الصف الثالث الثانوي",
+        subtitle: "التاريخ",
+        color: "from-red-500/20 to-rose-600/20",
+        border: "border-red-400/30",
+        badge: "bg-red-500/20 text-red-300",
+      },
+    ],
+  },
+];
+
+export default function CurriculumSelectPage() {
+  return (
+    <section
+      dir="rtl"
+      className="relative min-h-screen overflow-hidden bg-[#07182F] py-20"
+    >
+      <div className="absolute left-0 top-0 h-80 w-80 rounded-full bg-blue-700/10 blur-[140px]" />
+      <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-[#D4AF37]/10 blur-[140px]" />
+
+      <div className="relative mx-auto max-w-7xl px-6">
+        <div className="mb-16 text-center">
+          <span className="inline-flex rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-2 text-sm font-bold text-[#E7C76A]">
+            المناهج الدراسية
+          </span>
+
+          <h1 className="mt-6 text-4xl font-black text-white md:text-5xl">
+            اختر صفك الدراسي وابدأ رحلتك التعليمية
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-white/60">
+            اختر المرحلة والصف الدراسي المناسب لك، ثم ابدأ دراسة الوحدات
+            والدروس بسهولة وتنظيم طوال العام الدراسي.
+          </p>
+        </div>
+
+        {stages.map((stage) => (
+          <div key={stage.title} className="mb-16">
+            <div className="mb-8 flex items-center gap-4">
+              <span className="text-3xl">{stage.icon}</span>
+              <h2 className="text-2xl font-black text-white md:text-3xl">
+                {stage.title}
+              </h2>
+              <div className="h-px flex-1 bg-gradient-to-l from-[#D4AF37]/40 to-transparent" />
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {stage.grades.map((grade) => (
+                <Link
+                  key={grade.href}
+                  href={grade.href}
+                  className={`group relative overflow-hidden rounded-3xl border ${grade.border} bg-gradient-to-br ${grade.color} p-8 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,.15)]`}
+                >
+                  <div className="absolute -left-8 -top-8 h-32 w-32 rounded-full bg-white/5 blur-2xl transition-all duration-500 group-hover:bg-white/10" />
+
+                  <div className="relative">
+                    <span
+                      className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${grade.badge}`}
+                    >
+                      {grade.subtitle}
+                    </span>
+
+                    <h3 className="mt-5 text-2xl font-black leading-tight text-white">
+                      {grade.title}
+                    </h3>
+
+                    <div className="mt-8 flex items-center justify-between">
+                      <span className="text-sm font-bold text-white/70">
+                        استعرض المنهج
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4AF37]/20 text-[#E7C76A] transition-all duration-300 group-hover:bg-[#D4AF37] group-hover:text-[#07182F]">
+                        ←
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className="mt-20 rounded-[30px] border border-[#D4AF37]/20 bg-white/5 p-10 text-center backdrop-blur-xl">
+          <h3 className="text-2xl font-black text-white md:text-3xl">
+            التعليم مجاني بالكامل
+          </h3>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-white/60">
+            المنصة متاحة لجميع الطلاب مجانًا — زكاة العلم نشره.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

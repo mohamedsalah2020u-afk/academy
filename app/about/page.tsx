@@ -131,7 +131,7 @@ export default function AboutPage() {
             </blockquote>
 
             <a
-              href="/curriculum"
+              href="/curriculum-select"
               className="mt-10 inline-block rounded-full bg-[#D4AF37] px-8 py-4 text-lg font-bold text-[#07182F] transition-all duration-300 hover:scale-105 hover:shadow-[0_15px_40px_rgba(212,175,55,.35)]"
             >
               ابدأ رحلتك التعليمية
