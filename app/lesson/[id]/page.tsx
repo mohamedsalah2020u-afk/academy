@@ -32,6 +32,64 @@ interface Comment {
   created_at: string;
 }
 
+function formatGradeName(grade?: string) {
+  if (!grade) return "";
+
+  const normalized = grade
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/أ/g, "ا")
+    .replace(/إ/g, "ا")
+    .replace(/آ/g, "ا")
+    .replace(/ى/g, "ي");
+
+  const gradeMap: Record<string, string> = {
+    "الصف الاول الاعدادي": "الصف الأول الإعدادي",
+    "الاول الاعدادي": "الصف الأول الإعدادي",
+    "اولى اعدادي": "الصف الأول الإعدادي",
+    "اولي اعدادي": "الصف الأول الإعدادي",
+    "الصف الاولى الاعدادي": "الصف الأول الإعدادي",
+
+    "الصف الثاني الاعدادي": "الصف الثاني الإعدادي",
+    "الثاني الاعدادي": "الصف الثاني الإعدادي",
+    "ثانيه اعدادي": "الصف الثاني الإعدادي",
+    "الثانية الاعدادي": "الصف الثاني الإعدادي",
+
+    "الصف الثالث الاعدادي": "الصف الثالث الإعدادي",
+    "الثالث الاعدادي": "الصف الثالث الإعدادي",
+    "ثالثه اعدادي": "الصف الثالث الإعدادي",
+    "الثالثة الاعدادي": "الصف الثالث الإعدادي",
+
+    "الصف الاول الثانوي": "الصف الأول الثانوي",
+    "الاول الثانوي": "الصف الأول الثانوي",
+    "اولى ثانوي": "الصف الأول الثانوي",
+    "اولي ثانوي": "الصف الأول الثانوي",
+
+    "الصف الثاني الثانوي": "الصف الثاني الثانوي",
+    "الثاني الثانوي": "الصف الثاني الثانوي",
+    "ثانيه ثانوي": "الصف الثاني الثانوي",
+    "الثانيه الثانوي": "الصف الثاني الثانوي",
+    "الثاني": "الصف الثاني الثانوي",
+
+    "الصف الثالث الثانوي": "الصف الثالث الثانوي",
+    "الثالث الثانوي": "الصف الثالث الثانوي",
+    "ثالثه ثانوي": "الصف الثالث الثانوي",
+    "الثالثه الثانوي": "الصف الثالث الثانوي",
+    "الثالث": "الصف الثالث الثانوي",
+  };
+
+  if (gradeMap[normalized]) {
+    return gradeMap[normalized];
+  }
+
+  if (grade.startsWith("الصف")) {
+    return grade;
+  }
+
+  return `الصف ${grade}`;
+}
+
 export default function LessonPage() {
   const params = useParams();
   const router = useRouter();
@@ -78,6 +136,9 @@ export default function LessonPage() {
 
     const fetchLessonData = async () => {
       setLoading(true);
+      setUnit(null);
+      setPrevLesson(null);
+      setNextLesson(null);
 
       const { data: lessonData, error: lessonError } = await supabase
         .from("lessons")
@@ -87,6 +148,7 @@ export default function LessonPage() {
 
       if (lessonError || !lessonData) {
         console.error("Error fetching lesson:", lessonError);
+        setLesson(null);
         setLoading(false);
         return;
       }
@@ -100,10 +162,11 @@ export default function LessonPage() {
           .eq("id", lessonData.unit_id)
           .single();
 
-        if (unitData) setUnit(unitData);
+        if (unitData) {
+          setUnit(unitData);
+        }
       }
 
-      // جلب الدرس السابق من نفس الوحدة فقط
       const { data: prev } = await supabase
         .from("lessons")
         .select("*")
@@ -113,9 +176,10 @@ export default function LessonPage() {
         .limit(1)
         .maybeSingle();
 
-      if (prev) setPrevLesson(prev);
+      if (prev) {
+        setPrevLesson(prev);
+      }
 
-      // جلب الدرس التالي من نفس الوحدة فقط
       const { data: next } = await supabase
         .from("lessons")
         .select("*")
@@ -125,7 +189,9 @@ export default function LessonPage() {
         .limit(1)
         .maybeSingle();
 
-      if (next) setNextLesson(next);
+      if (next) {
+        setNextLesson(next);
+      }
 
       setLoading(false);
     };
@@ -149,6 +215,11 @@ export default function LessonPage() {
         setWatchedSeconds(savedSeconds);
         setIsCompleted(data.completed || false);
         lastSavedSecondsRef.current = savedSeconds;
+      } else {
+        setWatchedSeconds(0);
+        setWatchPercent(0);
+        setIsCompleted(false);
+        lastSavedSecondsRef.current = 0;
       }
     };
 
@@ -340,13 +411,51 @@ export default function LessonPage() {
     );
   }
 
+  const unitTitle = unit?.title || lesson.unit;
+  const displayGrade = formatGradeName(lesson.grade);
+
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4" dir="rtl">
       <div className="max-w-4xl mx-auto">
-        {(unit?.title || lesson.unit) && (
+        <nav className="mb-6 overflow-x-auto rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
+          <ol className="flex items-center gap-2 whitespace-nowrap text-sm font-bold text-gray-500">
+            <li>
+              <Link href="/" className="transition hover:text-blue-600">
+                الرئيسية
+              </Link>
+            </li>
+
+            <li className="text-gray-300">/</li>
+
+            <li>
+              <Link href="/lessons" className="transition hover:text-blue-600">
+                الدروس
+              </Link>
+            </li>
+
+            {displayGrade && (
+              <>
+                <li className="text-gray-300">/</li>
+                <li className="text-gray-600">{displayGrade}</li>
+              </>
+            )}
+
+            {unitTitle && (
+              <>
+                <li className="text-gray-300">/</li>
+                <li className="text-gray-600">{unitTitle}</li>
+              </>
+            )}
+
+            <li className="text-gray-300">/</li>
+            <li className="text-blue-700">{lesson.title}</li>
+          </ol>
+        </nav>
+
+        {unitTitle && (
           <div className="mb-4">
             <span className="inline-block bg-blue-100 text-blue-700 text-sm px-3 py-1 rounded-full font-bold">
-              📚 {unit?.title || lesson.unit}
+              📚 {unitTitle}
             </span>
           </div>
         )}
@@ -564,9 +673,7 @@ export default function LessonPage() {
                     </span>
                   </div>
 
-                  <p className="text-gray-800 mb-3 leading-relaxed">
-                    {comment.comment}
-                  </p>
+                  <p className="text-gray-800 mb-3 leading-relaxed">{comment.comment}</p>
 
                   {comment.teacher_reply && (
                     <div className="bg-green-50 border-r-4 border-green-500 pr-4 py-2 mt-2 rounded-l-xl">
