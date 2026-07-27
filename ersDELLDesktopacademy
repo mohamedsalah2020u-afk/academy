@@ -1,0 +1,12 @@
+[33mcb069fe[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m update about button to curriculum-select
+[33mf4d3d5c[m fix curriculum page - remove auto redirect
+[33mc40256d[m add curriculum selection page
+[33m402a5b0[m fix text wrapping in about page
+[33m5ab67ad[m Fix Secondary 2 curriculum routing
+[33mc5543a4[m Prepare project for production deployment
+[33m73ca671[m Clean curriculum data and add Secondary 2 Baccalaureate
+[33m87fa065[m Redesign homepage and improve student features
+[33m5031278[m merge remote changes
+[33m6e7a7d8[m update curriculum and lessons
+[33m9c2f470[m Update Header.tsx
+[33m5bb15c9[m Mohamed Yusuf Academy first version
