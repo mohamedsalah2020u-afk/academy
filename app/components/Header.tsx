@@ -70,7 +70,7 @@ export default function Header() {
       className="sticky top-0 z-50 border-b border-white/10 bg-[#081A38]/90 backdrop-blur-xl"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6">
-        <div className="flex min-h-[90px] items-center justify-between gap-6">
+        <div className="flex min-h-[90px] items-center justify-between gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-3 sm:gap-4">
             <Image
               src={logo}
@@ -97,27 +97,27 @@ export default function Header() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-2 xl:flex">
-            {navItems.map((item) => {
-              const active = isNavItemActive(pathname, item.href);
-
-              return (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  className={`whitespace-nowrap rounded-full border px-4 py-2 text-[14px] font-bold transition-all duration-300 ${
-                    active
-                      ? "border-[#D4AF37] bg-[#D4AF37] text-[#081A38] shadow-[0_0_15px_rgba(212,175,55,.35)]"
-                      : "border-white/15 bg-white/5 text-white/85 hover:border-[#D4AF37]/60 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  {item.title}
-                </Link>
-              );
-            })}
-          </nav>
-
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <nav className="hidden items-center gap-2 xl:flex">
+              {navItems.map((item) => {
+                const active = isNavItemActive(pathname, item.href);
+
+                return (
+                  <Link
+                    key={item.title}
+                    href={item.href}
+                    className={`whitespace-nowrap rounded-full border px-4 py-2 text-[14px] font-bold transition-all duration-300 ${
+                      active
+                        ? "border-[#D4AF37] bg-[#D4AF37] text-[#081A38] shadow-[0_0_15px_rgba(212,175,55,.35)]"
+                        : "border-white/15 bg-white/5 text-white/85 hover:border-[#D4AF37]/60 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    {item.title}
+                  </Link>
+                );
+              })}
+            </nav>
+
             <div className="relative hidden md:block">
               <input
                 placeholder="ابحث عن درس..."
